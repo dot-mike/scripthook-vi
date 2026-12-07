@@ -33,6 +33,7 @@ void HandledFault() {
 
 int Child(const std::wstring& helper, const std::wstring& dir, bool ui) {
     SetErrorMode(SEM_NOGPFAULTERRORBOX | SEM_FAILCRITICALERRORS);
+    CreateDirectoryW(dir.c_str(), nullptr);
     shvi::crash::GuardOptions o;
     o.helperPath = helper;
     o.shviDir = dir;

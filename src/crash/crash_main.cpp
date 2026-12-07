@@ -22,6 +22,8 @@
 #include <vector>
 
 #pragma comment(lib, "dbghelp.lib")
+// Themed common controls.
+#pragma comment(linker, "/manifestdependency:\"type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='amd64' publicKeyToken='6595b64144ccf1df' language='*'\"")
 
 namespace {
 
@@ -354,10 +356,22 @@ void CopyToClipboard(HWND hwnd, const std::wstring& text) {
 void Layout(HWND hwnd, WindowData& d) {
     RECT rc;
     GetClientRect(hwnd, &rc);
-    int pad = Scale(d, 12), bw = Scale(d, 110), bh = Scale(d, 30), lh = Scale(d, 44);
+    int pad = Scale(d, 12), bh = Scale(d, 30), lh = Scale(d, 44);
     int w = rc.right - 2 * pad;
     MoveWindow(d.label, pad, pad, w, lh, TRUE);
     MoveWindow(d.edit, pad, pad + lh, w, rc.bottom - lh - bh - 3 * pad, TRUE);
+    int bw = Scale(d, 110);
+    HDC dc = GetDC(hwnd);
+    HGDIOBJ old = SelectObject(dc, d.ui);
+    for (HWND b : d.buttons) {
+        wchar_t text[64];
+        int n = GetWindowTextW(b, text, static_cast<int>(std::size(text)));
+        SIZE size{};
+        GetTextExtentPoint32W(dc, text, n, &size);
+        bw = std::max(bw, static_cast<int>(size.cx) + 2 * pad);
+    }
+    SelectObject(dc, old);
+    ReleaseDC(hwnd, dc);
     int x = rc.right - pad - bw;
     for (int i = 2; i >= 0; --i, x -= bw + pad / 2) MoveWindow(d.buttons[i], x, rc.bottom - pad - bh, bw, bh, TRUE);
 }
@@ -409,6 +423,7 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM w, LPARAM l) {
 
 void ShowReport(WindowData& data) {
     WNDCLASSW wc{};
+    wc.style = CS_HREDRAW | CS_VREDRAW;
     wc.lpfnWndProc = WndProc;
     wc.hInstance = GetModuleHandleW(nullptr);
     wc.hCursor = LoadCursorW(nullptr, IDC_ARROW);
@@ -418,7 +433,7 @@ void ShowReport(WindowData& data) {
     RegisterClassW(&wc);
     int scale = static_cast<int>(GetDpiForSystem());
     HWND hwnd = CreateWindowExW(WS_EX_TOPMOST, wc.lpszClassName, L"ScriptHook VI - the game crashed",
-                                WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, MulDiv(960, scale, 96),
+                                WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN, CW_USEDEFAULT, CW_USEDEFAULT, MulDiv(960, scale, 96),
                                 MulDiv(640, scale, 96), nullptr, nullptr, wc.hInstance, &data);
     if (!hwnd) return;
     ShowWindow(hwnd, SW_SHOWNORMAL);
