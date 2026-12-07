@@ -26,6 +26,9 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 add_compile_definitions(WIN32_LEAN_AND_MEAN NOMINMAX UNICODE _UNICODE _CRT_SECURE_NO_WARNINGS)
 add_compile_options($<$<COMPILE_LANGUAGE:C,CXX>:/W4> $<$<COMPILE_LANGUAGE:CXX>:/permissive-> $<$<COMPILE_LANGUAGE:C,CXX>:/utf-8>)
+# Release debug info, so crash reports and dumps can name functions in the core and helper.
+add_compile_options($<$<AND:$<CONFIG:Release>,$<COMPILE_LANGUAGE:C,CXX>>:/Zi>)
+set(SHVI_RELEASE_PDB_LINK "$<$<CONFIG:Release>:/DEBUG;/OPT:REF;/OPT:ICF>")
 
 # ---------------------------------------------------------------- MinHook (pinned)
 include(FetchContent)
@@ -96,6 +99,8 @@ target_link_libraries(shvi_crash PRIVATE dbghelp psapi shell32)
 add_library(shvi_core SHARED src/core/core_main.cpp)
 target_link_libraries(shvi_core PRIVATE shvi_profiles shvi_overlay shvi_crash_guard)
 add_dependencies(shvi_core shvi_crash)
+target_link_options(shvi_core PRIVATE "${SHVI_RELEASE_PDB_LINK}")
+target_link_options(shvi_crash PRIVATE "${SHVI_RELEASE_PDB_LINK}")
 
 # ---------------------------------------------------------------- proxy loaders
 set(SHVI_PROXIES dinput8 version xinput1_4 CACHE STRING "Proxy DLLs to build (see tools/pick_proxy)")
@@ -155,6 +160,7 @@ endif()
 #   dist/game/dinput8.dll, dist/game/shvi/shvi_core.dll, dist/game/shvi/plugins/hello_engine.asi
 install(TARGETS shvi_proxy_dinput8 RUNTIME DESTINATION game)
 install(TARGETS shvi_core shvi_crash RUNTIME DESTINATION game/shvi)
+install(FILES $<TARGET_PDB_FILE:shvi_core> $<TARGET_PDB_FILE:shvi_crash> DESTINATION game/shvi OPTIONAL)
 install(TARGETS hello_engine menu_demo trainer RUNTIME DESTINATION game/shvi/plugins)
 install(TARGETS shvi_pick_proxy shvi_scan RUNTIME DESTINATION tools)
 install(FILES sdk/include/shvi/shvi.h sdk/include/shvi/shvi.hpp sdk/include/shvi/ui.hpp
@@ -165,6 +171,7 @@ install(FILES crossmap/gta6_xbox_1.0.2.1.json DESTINATION game/shvi/natives RENA
 if(TARGET shvi_proxy_xinput1_4)
   install(TARGETS shvi_proxy_xinput1_4 RUNTIME DESTINATION runner)
   install(TARGETS shvi_core shvi_crash RUNTIME DESTINATION runner/shvi)
+  install(FILES $<TARGET_PDB_FILE:shvi_core> $<TARGET_PDB_FILE:shvi_crash> DESTINATION runner/shvi OPTIONAL)
   install(TARGETS hello_engine menu_demo RUNTIME DESTINATION runner/shvi/plugins)
   install(FILES crossmap/gta6_xbox_1.0.2.1.json DESTINATION runner/shvi/natives RENAME 1794606036.json)
 endif()
@@ -236,6 +243,7 @@ add_test(NAME nativedb_bad_input COMMAND ${CMAKE_COMMAND} -DTOOL=$<TARGET_FILE:s
 
 add_executable(shvi_crash_test tests/crash_test.cpp)
 target_link_libraries(shvi_crash_test PRIVATE shvi_crash_guard)
+target_link_options(shvi_crash_test PRIVATE "${SHVI_RELEASE_PDB_LINK}")
 add_test(NAME crash_report COMMAND shvi_crash_test $<TARGET_FILE:shvi_crash> ${CMAKE_BINARY_DIR}/crash_test)
 
 add_executable(shvi_proxy_test tests/proxy_test.cpp)

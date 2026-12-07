@@ -115,6 +115,9 @@ int Parent(const std::wstring& self, const std::wstring& helper, const std::wstr
                 "report names the fault and module");
     ok &= Check(report.find("(write of 0x0)") != std::string::npos, "report says write of 0x0");
     ok &= Check(report.find("#0 ") != std::string::npos, "report has a stack");
+#ifdef NDEBUG
+    ok &= Check(report.find("::Crash+0x") != std::string::npos, "stack names the function from the PDB");
+#endif
     ok &= Check(report.find("Process: shvi_crash_test.exe") != std::string::npos, "report names the process");
     ok &= Check(report.find(" UTC\nProcess: ") != std::string::npos, "report has the UTC time before Process");
     auto* image = reinterpret_cast<const char*>(GetModuleHandleW(nullptr));
