@@ -38,6 +38,9 @@ int Child(const std::wstring& helper, const std::wstring& dir, bool ui) {
     o.helperPath = helper;
     o.shviDir = dir;
     o.ui = ui;
+    o.titleBase = GetModuleHandleW(nullptr);
+    o.titleName = L"shvi_crash_test.exe";
+    o.titleVersion = L"9.8.7.6";
     std::string error;
     if (!shvi::crash::InstallGuard(o, &error)) {
         printf("FAIL guard: %s\n", error.c_str());
@@ -114,6 +117,10 @@ int Parent(const std::wstring& self, const std::wstring& helper, const std::wstr
     ok &= Check(report.find("#0 ") != std::string::npos, "report has a stack");
     ok &= Check(report.find("Process: shvi_crash_test.exe") != std::string::npos, "report names the process");
     ok &= Check(report.find(" UTC\nProcess: ") != std::string::npos, "report has the UTC time before Process");
+    auto* image = reinterpret_cast<const char*>(GetModuleHandleW(nullptr));
+    auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS*>(image + reinterpret_cast<const IMAGE_DOS_HEADER*>(image)->e_lfanew);
+    std::string game = "Game:    shvi_crash_test.exe 9.8.7.6, build " + std::to_string(nt->FileHeader.TimeDateStamp);
+    ok &= Check(report.find(game) != std::string::npos, "report has the game version and build");
     ok &= Check(GetFileAttributesW((dir + L"\\later_filter_ran").c_str()) != INVALID_FILE_ATTRIBUTES,
                 "later filter chained after the report");
     if (!ok) printf("%s\n", report.c_str());

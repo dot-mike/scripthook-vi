@@ -5,7 +5,7 @@
 
 namespace shvi::crash {
 
-inline constexpr std::uint32_t kSharedVersion = 1;
+inline constexpr std::uint32_t kSharedVersion = 2;
 inline constexpr std::size_t kPathChars = 520;
 
 struct Shared {
@@ -14,6 +14,8 @@ struct Shared {
     std::uint64_t titleBase;
     std::uint64_t titleSize;
     wchar_t titleName[64];
+    wchar_t titleVersion[32];
+    wchar_t coreVersion[32];
     wchar_t shviDir[kPathChars];
     // Folders with runner logs, separated by ';'.
     wchar_t logDirs[2 * kPathChars];

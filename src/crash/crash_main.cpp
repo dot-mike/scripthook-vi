@@ -22,6 +22,7 @@
 #include <vector>
 
 #pragma comment(lib, "dbghelp.lib")
+#pragma comment(lib, "version.lib")
 // Themed common controls.
 #pragma comment(linker, "/manifestdependency:\"type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='amd64' publicKeyToken='6595b64144ccf1df' language='*'\"")
 
@@ -448,6 +449,63 @@ void ShowReport(WindowData& data) {
 }
 
 // ------------------------------------------------------------------ report
+// "1.2.3.4" from the file's version resource, or empty.
+std::string FileVersionOf(const std::wstring& path) {
+    DWORD size = GetFileVersionInfoSizeW(path.c_str(), nullptr);
+    if (!size) return {};
+    std::vector<unsigned char> data(size);
+    VS_FIXEDFILEINFO* info = nullptr;
+    UINT len = 0;
+    if (!GetFileVersionInfoW(path.c_str(), 0, size, data.data()) ||
+        !VerQueryValueW(data.data(), L"\\", reinterpret_cast<void**>(&info), &len) || !info)
+        return {};
+    return Format("%u.%u.%u.%u", HIWORD(info->dwFileVersionMS), LOWORD(info->dwFileVersionMS),
+                  HIWORD(info->dwFileVersionLS), LOWORD(info->dwFileVersionLS));
+}
+
+// The PE header TimeDateStamp of an image in the game process, or 0.
+std::uint32_t RemoteTimestamp(HANDLE process, std::uint64_t base) {
+    IMAGE_DOS_HEADER dos{};
+    IMAGE_NT_HEADERS64 nt{};
+    SIZE_T got = 0;
+    if (!base || !ReadProcessMemory(process, reinterpret_cast<void*>(base), &dos, sizeof(dos), &got) ||
+        dos.e_magic != IMAGE_DOS_SIGNATURE ||
+        !ReadProcessMemory(process, reinterpret_cast<void*>(base + dos.e_lfanew), &nt, sizeof(nt), &got) ||
+        nt.Signature != IMAGE_NT_SIGNATURE)
+        return 0;
+    return nt.FileHeader.TimeDateStamp;
+}
+
+std::string UtcText(std::uint32_t unixTime) {
+    std::uint64_t ticks = (static_cast<std::uint64_t>(unixTime) + 11644473600ull) * 10000000ull;
+    FILETIME ft{static_cast<DWORD>(ticks), static_cast<DWORD>(ticks >> 32)};
+    SYSTEMTIME t{};
+    FileTimeToSystemTime(&ft, &t);
+    return Format("%04u-%02u-%02u %02u:%02u UTC", t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute);
+}
+
+// The Process, Game and Core lines. Reads the game's memory, so call it before the game exits.
+std::string Versions(HANDLE process, const Shared& shared, const std::wstring& exe, DWORD pid,
+                     const std::vector<Module>& modules) {
+    std::string exeVersion = FileVersionOf(exe);
+    std::string out = Format("Process: %s%s%s (pid %lu)\n", Narrow(FileName(exe)).c_str(),
+                             exeVersion.empty() ? "" : " ", exeVersion.c_str(), pid);
+    if (shared.titleName[0]) {
+        out += "Game:    " + Narrow(shared.titleName);
+        if (shared.titleVersion[0]) out += " " + Narrow(shared.titleVersion);
+        if (std::uint32_t build = RemoteTimestamp(process, shared.titleBase)) out += Format(", build %u", build);
+        out += "\n";
+    }
+    for (const Module& m : modules) {
+        if (_wcsicmp(m.name.c_str(), L"shvi_core.dll") != 0) continue;
+        out += "Core:    ScriptHook VI";
+        if (shared.coreVersion[0]) out += " " + Narrow(shared.coreVersion);
+        if (std::uint32_t built = RemoteTimestamp(process, m.base)) out += ", built " + UtcText(built);
+        out += "\n";
+    }
+    return out;
+}
+
 int HandleCrash(const Args& a, const Shared& shared) {
     SYSTEMTIME utc;
     GetSystemTime(&utc);
@@ -494,6 +552,7 @@ int HandleCrash(const Args& a, const Shared& shared) {
     wchar_t exe[MAX_PATH * 2] = {};
     DWORD exeLen = static_cast<DWORD>(std::size(exe));
     QueryFullProcessImageNameW(process, 0, exe, &exeLen);
+    std::string versions = Versions(process, shared, exe, pid, labels.Modules());
 
     // Let the game's own handlers run, then copy the logs they wrote.
     SetEvent(a.done);
@@ -505,8 +564,7 @@ int HandleCrash(const Args& a, const Shared& shared) {
     report += "ScriptHook VI crash report\n\n";
     report += Format("Time:    %04u-%02u-%02u %02u:%02u:%02u UTC\n", utc.wYear, utc.wMonth, utc.wDay, utc.wHour,
                      utc.wMinute, utc.wSecond);
-    report += Format("Process: %s (pid %lu)\n", Narrow(FileName(exe)).c_str(), pid);
-    if (shared.titleName[0]) report += "Game:    " + Narrow(shared.titleName) + "\n";
+    report += versions;
     report += Format("Thread:  %lu\n", shared.threadId);
     report += "Cause:   " + cause + "\n";
     report += dumped ? Format("Dump:    crash.dmp (%s)\n", full ? "full memory" : "stacks and threads")

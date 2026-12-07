@@ -14,6 +14,8 @@ struct GuardOptions {
     const void* titleBase = nullptr;
     std::uint64_t titleSize = 0;
     std::wstring titleName;
+    std::wstring titleVersion;
+    std::wstring coreVersion;
     bool ui = true;
 };
 

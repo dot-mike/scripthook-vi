@@ -602,6 +602,9 @@ void StartCrashReports(const HostInfo& host, StartKind kind) {
     o.shviDir = host.shviDir;
     o.titleBase = host.exe;
     o.titleName = host.exeName;
+    std::string version = host.version.ToString();
+    o.titleVersion.assign(version.begin(), version.end());
+    o.coreVersion = L"ABI " + std::to_wstring(SHVI_ABI_MAJOR) + L"." + std::to_wstring(SHVI_ABI_MINOR);
     if (auto exe = pe::Module::FromLoaded(host.exe)) o.titleSize = exe->image.size;
     if (kind == StartKind::Runner) {
         wchar_t buf[MAX_PATH * 2];

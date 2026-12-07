@@ -143,6 +143,8 @@ bool InstallGuard(const GuardOptions& o, std::string* error) {
     shared->titleBase = reinterpret_cast<std::uint64_t>(o.titleBase);
     shared->titleSize = o.titleSize;
     CopyText(shared->titleName, std::size(shared->titleName), o.titleName);
+    CopyText(shared->titleVersion, std::size(shared->titleVersion), o.titleVersion);
+    CopyText(shared->coreVersion, std::size(shared->coreVersion), o.coreVersion);
     CopyText(shared->shviDir, std::size(shared->shviDir), o.shviDir);
     std::wstring dirs;
     for (const auto& d : o.logDirs) dirs += (dirs.empty() ? L"" : L";") + d;
