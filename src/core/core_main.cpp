@@ -9,10 +9,12 @@
 //   <game>\shvi\crossmap\<build>.txt   optional hash crossmap
 //   <game>\shvi\denylist.txt          optional natives plugins may never call
 //   <game>\shvi\plugins\*.asi          plugins (C ABI, shvi.h)
+//   <game>\shvi\shvi_crash.exe         crash report helper; reports go to shvi\crashes\
 //
 // Runner layout (a runner such as larp maps the game itself): the same files sit next to the
 // runner exe, with a proxy it imports (xinput1_4.dll for larp) in place of dinput8.dll.
 #include "callbacks.h"
+#include "crash/crash_guard.h"
 #include "crossmap.h"
 #include "denylist.h"
 #include "fiber_scheduler.h"
@@ -584,6 +586,34 @@ const char* StartKindName(StartKind kind) {
     }
 }
 
+std::wstring ParentDir(const std::wstring& path) {
+    auto slash = path.find_last_of(L"\\/");
+    return slash == std::wstring::npos ? std::wstring() : path.substr(0, slash);
+}
+
+// shvi\crash_report.off: no crash reports.
+void StartCrashReports(const HostInfo& host, StartKind kind) {
+    if (GetFileAttributesW((host.shviDir + L"\\crash_report.off").c_str()) != INVALID_FILE_ATTRIBUTES) {
+        SHVI_LOG("crash reports: off (shvi\\crash_report.off)");
+        return;
+    }
+    crash::GuardOptions o;
+    o.helperPath = host.shviDir + L"\\shvi_crash.exe";
+    o.shviDir = host.shviDir;
+    o.titleBase = host.exe;
+    o.titleName = host.exeName;
+    if (auto exe = pe::Module::FromLoaded(host.exe)) o.titleSize = exe->image.size;
+    if (kind == StartKind::Runner) {
+        wchar_t buf[MAX_PATH * 2];
+        DWORD n = GetModuleFileNameW(nullptr, buf, static_cast<DWORD>(std::size(buf)));
+        std::wstring runnerDir = ParentDir(std::wstring(buf, n));
+        o.logDirs = {runnerDir + L"\\logs", ParentDir(runnerDir) + L"\\logs"};
+    }
+    std::string error;
+    if (crash::InstallGuard(o, &error)) SHVI_LOG("crash reports: on, saved to shvi\\crashes");
+    else SHVI_LOG("crash reports: not started: %s", error.c_str());
+}
+
 int Start(HostInfo hostIn, StartKind kind) {
     const bool hosted = kind == StartKind::Hosted;
     auto core = std::make_unique<Core>();
@@ -594,6 +624,7 @@ int Start(HostInfo hostIn, StartKind kind) {
     if (kind != StartKind::Runner) log::Init(host.shviDir + L"\\shvi.log");
     SHVI_LOG("ScriptHook VI core, ABI %d.%d. Host %s %s (%s start)", SHVI_ABI_MAJOR, SHVI_ABI_MINOR,
              Narrow(host.exeName).c_str(), host.version.ToString().c_str(), StartKindName(kind));
+    StartCrashReports(host, kind);
 
     std::vector<std::unique_ptr<GameProfile>> profiles = CreateGta6Profiles();
     for (auto& p : profiles)

@@ -84,9 +84,18 @@ add_library(shvi_profiles STATIC
   src/games/gta6/gta6_profile.cpp)
 target_link_libraries(shvi_profiles PUBLIC shvi_core_lib minhook)
 
+# ---------------------------------------------------------------- crash reports
+add_library(shvi_crash_guard STATIC src/crash/crash_guard.cpp)
+target_include_directories(shvi_crash_guard PUBLIC src)
+target_link_libraries(shvi_crash_guard PUBLIC minhook)
+add_executable(shvi_crash WIN32 src/crash/crash_main.cpp)
+target_include_directories(shvi_crash PRIVATE src)
+target_link_libraries(shvi_crash PRIVATE dbghelp psapi shell32)
+
 # ---------------------------------------------------------------- core DLL
 add_library(shvi_core SHARED src/core/core_main.cpp)
-target_link_libraries(shvi_core PRIVATE shvi_profiles shvi_overlay)
+target_link_libraries(shvi_core PRIVATE shvi_profiles shvi_overlay shvi_crash_guard)
+add_dependencies(shvi_core shvi_crash)
 
 # ---------------------------------------------------------------- proxy loaders
 set(SHVI_PROXIES dinput8 version xinput1_4 CACHE STRING "Proxy DLLs to build (see tools/pick_proxy)")
@@ -145,7 +154,7 @@ endif()
 # cmake --install build --config Release --prefix dist
 #   dist/game/dinput8.dll, dist/game/shvi/shvi_core.dll, dist/game/shvi/plugins/hello_engine.asi
 install(TARGETS shvi_proxy_dinput8 RUNTIME DESTINATION game)
-install(TARGETS shvi_core RUNTIME DESTINATION game/shvi)
+install(TARGETS shvi_core shvi_crash RUNTIME DESTINATION game/shvi)
 install(TARGETS hello_engine menu_demo trainer RUNTIME DESTINATION game/shvi/plugins)
 install(TARGETS shvi_pick_proxy shvi_scan RUNTIME DESTINATION tools)
 install(FILES sdk/include/shvi/shvi.h sdk/include/shvi/shvi.hpp sdk/include/shvi/ui.hpp
@@ -155,7 +164,7 @@ install(FILES crossmap/gta6_xbox_1.0.2.1.json DESTINATION game/shvi/natives RENA
 # Runner layout: dist/runner/ goes next to a runner exe that maps the game itself (larp).
 if(TARGET shvi_proxy_xinput1_4)
   install(TARGETS shvi_proxy_xinput1_4 RUNTIME DESTINATION runner)
-  install(TARGETS shvi_core RUNTIME DESTINATION runner/shvi)
+  install(TARGETS shvi_core shvi_crash RUNTIME DESTINATION runner/shvi)
   install(TARGETS hello_engine menu_demo RUNTIME DESTINATION runner/shvi/plugins)
   install(FILES crossmap/gta6_xbox_1.0.2.1.json DESTINATION runner/shvi/natives RENAME 1794606036.json)
 endif()
@@ -224,6 +233,10 @@ endforeach()
 # Review focus: a PE with no handlers (the synth writer exe itself) exits 1 and writes nothing.
 add_test(NAME nativedb_bad_input COMMAND ${CMAKE_COMMAND} -DTOOL=$<TARGET_FILE:shvi_nativedb> -DWORK=${SHVI_NDB_WORK}
          -DEXE=$<TARGET_FILE:shvi_nativedb_synth> -DMODE=bad_input -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/nativedb/check.cmake)
+
+add_executable(shvi_crash_test tests/crash_test.cpp)
+target_link_libraries(shvi_crash_test PRIVATE shvi_crash_guard)
+add_test(NAME crash_report COMMAND shvi_crash_test $<TARGET_FILE:shvi_crash> ${CMAKE_BINARY_DIR}/crash_test)
 
 add_executable(shvi_proxy_test tests/proxy_test.cpp)
 add_dependencies(shvi_proxy_test shvi_proxy_version)
