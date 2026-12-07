@@ -647,6 +647,11 @@ bool SehBytesEqual(std::uintptr_t at, const std::uint8_t* bytes, std::size_t n) 
         return std::memcmp(reinterpret_cast<const void*>(at), bytes, n) == 0;
     } __except (EXCEPTION_EXECUTE_HANDLER) { return false; }
 }
+std::uint64_t SehRead64(std::uintptr_t at) {
+    __try {
+        return *reinterpret_cast<const std::uint64_t*>(at);
+    } __except (EXCEPTION_EXECUTE_HANDLER) { return 0; }
+}
 // A zero 2 KiB arena in the committed read-write view that ends the program, below the vehicle stub's 4 KiB.
 bool SehTaskTail(std::uintptr_t program, std::uintptr_t code, std::uintptr_t* arena, std::size_t* size) {
     __try {
@@ -728,12 +733,22 @@ bool NativeTaskStub(std::uintptr_t program, std::uintptr_t code, const std::vect
     }
     const std::string key(bytes.begin(), bytes.end());
     if (auto it = a.stubs.find(key); it != a.stubs.end()) {
-        if (!SehBytesEqual(code + it->second, bytes.data(), bytes.size())) {
-            SHVI_LOG("native task: a wrapper was overwritten; refusing");
+        if (SehBytesEqual(code + it->second, bytes.data(), bytes.size())) {
+            *offset = it->second;
+            return true;
+        }
+        // After a load screen the program can keep its address while the wrappers in its tail are gone.
+        // A tail that is zero again takes new wrappers. Any other content is refused and logged.
+        const bool tail = !a.page;
+        const std::uintptr_t at = code + it->second;
+        a = TaskArena{};
+        if (!tail || !OpenTaskArena(program, code, &a)) {
+            a = TaskArena{};
+            SHVI_LOG("native task: a wrapper was overwritten (%016llX at %p); refusing",
+                     static_cast<unsigned long long>(SehRead64(at)), reinterpret_cast<void*>(at));
             return false;
         }
-        *offset = it->second;
-        return true;
+        SHVI_LOG("native task: the program was loaded again; placing the wrappers again");
     }
     const std::size_t step = (bytes.size() + 15) & ~std::size_t{15};
     if (a.used + step > a.size) {
