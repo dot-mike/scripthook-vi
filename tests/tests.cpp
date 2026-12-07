@@ -10,6 +10,7 @@
 #include "core/probes.h"
 #include "games/gta6/gta6_mode.h"
 #include "core/invoker.h"
+#include "core/log.h"
 #include "core/joaat.h"
 #include "core/online_guard.h"
 #include "core/pattern.h"
@@ -209,6 +210,24 @@ TEST(invoker_unresolved_fault_and_gate) {
     CHECK(inv.InvokeUnchecked<int>(1, 1, 1) == 2);  // guard probes bypass the gate
     open = true;
     CHECK(inv.Invoke<int>(1, 1, 1) == 2);
+}
+
+TEST(invoker_fault_log_names_code_and_place) {
+    wchar_t dir[MAX_PATH];
+    GetTempPathW(MAX_PATH, dir);
+    const std::wstring path = std::wstring(dir) + L"shvi_invoker_fault_test.log";
+    shvi::log::Init(path);
+    Invoker inv = MakeInvoker();
+    CHECK(inv.Invoke<int>(5) == 0 && inv.FaultCount() == 1);
+    std::string text;
+    if (FILE* f = _wfsopen(path.c_str(), L"r", _SH_DENYNO)) {
+        char buf[1024];
+        while (std::fgets(buf, sizeof(buf), f)) text += buf;
+        std::fclose(f);
+    }
+    CHECK(text.find("faulted: exception 0xC0000005 at ") != std::string::npos);
+    CHECK(text.find(".exe+0x") != std::string::npos);
+    CHECK(text.find("data address 0x0") != std::string::npos);
 }
 
 TEST(invoker_crossmap) {
