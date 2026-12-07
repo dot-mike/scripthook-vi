@@ -449,6 +449,8 @@ void ShowReport(WindowData& data) {
 
 // ------------------------------------------------------------------ report
 int HandleCrash(const Args& a, const Shared& shared) {
+    SYSTEMTIME utc;
+    GetSystemTime(&utc);
     HANDLE process = a.process;
     DWORD pid = GetProcessId(process);
     std::wstring shviDir = shared.shviDir;
@@ -501,6 +503,8 @@ int HandleCrash(const Args& a, const Shared& shared) {
     auto copied = CopyLogs(shared, created, dir);
     std::string report;
     report += "ScriptHook VI crash report\n\n";
+    report += Format("Time:    %04u-%02u-%02u %02u:%02u:%02u UTC\n", utc.wYear, utc.wMonth, utc.wDay, utc.wHour,
+                     utc.wMinute, utc.wSecond);
     report += Format("Process: %s (pid %lu)\n", Narrow(FileName(exe)).c_str(), pid);
     if (shared.titleName[0]) report += "Game:    " + Narrow(shared.titleName) + "\n";
     report += Format("Thread:  %lu\n", shared.threadId);
