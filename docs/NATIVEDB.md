@@ -12,8 +12,8 @@ loader bound the full table in the running game. A first set of natives was then
 |---|---|
 | Natives | 6,829 (all handlers in the exe; 6,800 are called by the shipped scripts) |
 | With hash, RVA, cell counts, typed parameters and return type | 6,829 |
-| With a name | 2,226 (2,079 ours, 147 from the scout catalog: section 4) |
-| Unnamed, with a ranked candidate name | 2,731 |
+| With a name | 2,258 (2,079 ours, 147 from the scout catalog, 32 from vi-natives: section 4) |
+| Unnamed, with a ranked candidate name | 2,714 |
 
 ## 1. Files
 
@@ -41,6 +41,7 @@ The `vi` object of an entry:
 | `call_sites`, `programs` | How often the shipped scripts call it |
 | `ref_gta5db`, `ref_rdr3db` | The hash of the same-named native in those databases |
 | `scout` | What the scout catalog says about this native (402 natives): its `name`, its `confidence` (high or low), its typed `signature`, `cells_agree` (its cell counts equal ours) and, where we also hold a name, `name_agrees` |
+| `vi_natives` | For a native named from the vi-natives catalog: its `name`, its `confidence` there and `cells_agree` (its cell counts equal ours) |
 | `param_name_source` | Per parameter, `scout` where the name was taken from the scout signature because ours was a placeholder (`any0`, `i1`, ...); the types are always ours |
 | `pointer_access` | Per parameter, how the wrapper's machine code uses the memory a pointer argument points to: `read`, `written` or both, with the byte range (467 natives; from scout's `native-modref.tsv`). `null` = not a bounded pointer access |
 | `task_type` | For an async native, the type the scripts ask it to build, read from the type token they pass last and named by the calling program's type table, e.g. ``System.Threading.Tasks.Task`1<RSGS.Core.Ped>`` (18 natives) |
@@ -137,8 +138,9 @@ ordering.
 | `inferred-medium` | 194 | As above with a smaller margin, or a reviewed name whose behaviour is only partly read |
 | `guide` | 550 | A guide name with a community-invented spelling (leading `_`): it has no sort key, so the layout can't check it |
 | `scout-high` | 147 | No name of ours. The descriptive name the scout catalog gives it with its own confidence `high`, written with a leading `_`. Cell counts agree with ours; we have not read the code |
+| `vi-natives` | 32 | No name of ours. The name the vi-natives catalog gives it, where its page there gives evidence for the name. Cell counts agree with ours; we have not read the code |
 | `guide-order-conflict` | 53 | A guide name that sorts outside its neighbours: the name is wrong, or the function is named differently |
-| `unnamed` | 4,603 | `_0x<hash>` |
+| `unnamed` | 4,571 | `_0x<hash>` |
 
 The guide is the third-party decompiled script dump. We never take it on its word. A guide name is
 `corroborated` only when the layout agrees. The two classes that the layout cannot confirm carry that
@@ -166,6 +168,20 @@ extractor, a decompiler, and a catalog of 402 natives named from reading the wra
 
 scout is a guide like the script dump: nothing of it is taken as fact without a count of ours to hold it
 against, and what could not be checked says so in its confidence.
+
+### A third source: vi-natives
+
+vi-natives (github.com/ragetools/vi-natives) is a community catalog with one page per native: hash, name,
+confidence and the evidence behind the name. It names every native. Many of those names are estimates
+with no evidence on the page.
+
+- **New names.** 32 unnamed natives take the vi-natives name (`vi-natives`). Each one is called by a sample or a
+  mod, so the name replaces a hex id in code that people read. Each has evidence on its page there and
+  our cell counts. `coverage.md` lists them.
+- **What stays ours.** Namespaces, parameter names and types do not change, so no wrapper in
+  `natives_full.hpp` changes shape. A wrapper keeps its namespace and only its name changes.
+- **Not from the pipeline.** These names were applied to the generated files by hand. Add them to
+  `reviews.json` before the next `build_db.py` run, or the run puts the hex ids back.
 
 ### Names from the scripts' own type names
 

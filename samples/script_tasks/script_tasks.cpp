@@ -45,7 +45,7 @@ bool LogWornKits(shvi_entity_ref ped) {
         Log("script_tasks: story000 is not running");
         return false;
     }
-    shvi::ScriptArray kits(N::MISC::_0x21657BA953693A3B(ped));
+    shvi::ScriptArray kits(N::MISC::_GET_EQUIPPED_ITEM_KIT_DATA_FOR_PED(ped));
     std::snprintf(msg, sizeof(msg), "script_tasks: worn kits: ok %d, count %u, element size %u", kits.Ok(),
                   kits.Count(), kits.Stride());
     Log(msg);
@@ -90,7 +90,7 @@ bool FetchOutfit(shvi_entity_ref ped) {
     char msg[160];
     bool done = false;
     // Creates a new, empty outfit collection.
-    const std::int32_t collection = N::PLAYER::_0xF3C87E2F9F2FF6B1();
+    const std::int32_t collection = N::PLAYER::_REQUEST_OUTFIT_COLLECTION();
     // 0 or -1: no collection was made, so there is nothing to fill or release.
     if (collection == 0 || collection == -1) {
         std::snprintf(msg, sizeof(msg), "script_tasks: outfit fetch: no collection (%d)", collection);
@@ -98,7 +98,7 @@ bool FetchOutfit(shvi_entity_ref ped) {
         return false;
     }
     // Copies the player's current outfit into the collection. The ped is only read.
-    const bool copied = N::_UNNAMED::_0xB50C7619AE6B8700(ped, collection);
+    const bool copied = N::_UNNAMED::_COPY_PED_OUTFIT_TO_COLLECTION(ped, collection);
     {
         const std::uint64_t args[] = {shvi::to_slot(collection), 0};
         // Starts loading the collection's kits as a task. Nothing is put on the ped.
@@ -110,7 +110,7 @@ bool FetchOutfit(shvi_entity_ref ped) {
         Log(msg);
     }
     // Releases the collection again.
-    N::_UNNAMED::_0x8D7FC24751107432(collection);
+    N::_UNNAMED::_RELEASE_OUTFIT_COLLECTION(collection);
     return copied && done;
 }
 

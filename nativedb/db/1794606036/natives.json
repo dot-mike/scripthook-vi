@@ -11618,7 +11618,7 @@
    }
   },
   "0x19A22EB794602C16": {
-   "name": "_0x19A22EB794602C16",
+   "name": "_CUT_GAMEPLAY_CAM_TO_RELATIVE_HEADING_AND_PITCH",
    "params": [
     {
      "type": "float",
@@ -11631,7 +11631,7 @@
    ],
    "return_type": "void",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools iter2-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03CD0020",
     "argc": 2,
@@ -11640,7 +11640,7 @@
      1,
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 81,
     "programs": 37,
     "param_evidence": [
@@ -11717,6 +11717,11 @@
        }
       ]
      }
+    },
+    "vi_natives": {
+     "name": "_CUT_GAMEPLAY_CAM_TO_RELATIVE_HEADING_AND_PITCH",
+     "confidence": "rage.tools iter2-medium",
+     "cells_agree": true
     }
    }
   },
@@ -12855,7 +12860,7 @@
    }
   },
   "0x4CEEDCC24AA10604": {
-   "name": "_0x4CEEDCC24AA10604",
+   "name": "_REVOKE_SCREEN_FADE_OUT",
    "params": [
     {
      "type": "int",
@@ -12872,7 +12877,7 @@
    ],
    "return_type": "void",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools iter2-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03CD6350",
     "argc": 3,
@@ -12882,7 +12887,7 @@
      1,
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 248,
     "programs": 80,
     "param_evidence": [
@@ -12917,6 +12922,11 @@
        "example": "RSGS.Story000.MotelStealContracts.MtlCont"
       }
      ]
+    },
+    "vi_natives": {
+     "name": "_REVOKE_SCREEN_FADE_OUT",
+     "confidence": "rage.tools iter2-medium",
+     "cells_agree": true
     }
    }
   },
@@ -16408,7 +16418,7 @@
    }
   },
   "0xF9D89F596FC8A650": {
-   "name": "_0xF9D89F596FC8A650",
+   "name": "_INITIATE_SCREEN_FADE_OUT",
    "params": [
     {
      "type": "int",
@@ -16445,7 +16455,7 @@
    ],
    "return_type": "void",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools exe-ghidra-consensus-3); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03CD38F0",
     "argc": 8,
@@ -16460,7 +16470,7 @@
      1,
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 244,
     "programs": 69,
     "param_evidence": [
@@ -16493,6 +16503,11 @@
        "example": "RSGS.Core.WorldEvents.Controller.Pipeline.LaunchPipelineControllerComponent"
       }
      ]
+    },
+    "vi_natives": {
+     "name": "_INITIATE_SCREEN_FADE_OUT",
+     "confidence": "rage.tools exe-ghidra-consensus-3",
+     "cells_agree": true
     }
    }
   },
@@ -47003,7 +47018,7 @@
    }
   },
   "0x966C9177B27F5C85": {
-   "name": "_0x966C9177B27F5C85",
+   "name": "_INVENTORY_GET_INVENTORY_IS_VALID",
    "params": [
     {
      "type": "int",
@@ -47012,7 +47027,7 @@
    ],
    "return_type": "BOOL",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools exe-behaviour-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03E8A450",
     "argc": 1,
@@ -47020,7 +47035,7 @@
     "cells": [
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 92,
     "programs": 3,
     "param_evidence": [
@@ -47031,7 +47046,12 @@
      "INVENTORY_GET_GUID_FROM_ITEMID",
      "INVENTORY_GET_INVENTORY_ITEM"
     ],
-    "namespace_guessed": true
+    "namespace_guessed": true,
+    "vi_natives": {
+     "name": "_INVENTORY_GET_INVENTORY_IS_VALID",
+     "confidence": "rage.tools exe-behaviour-medium",
+     "cells_agree": true
+    }
    }
   },
   "0xA827E8BD9BAD4E2C": {
@@ -54112,7 +54132,7 @@
    }
   },
   "0x21657BA953693A3B": {
-   "name": "_0x21657BA953693A3B",
+   "name": "_GET_EQUIPPED_ITEM_KIT_DATA_FOR_PED",
    "params": [
     {
      "type": "Ped",
@@ -54121,7 +54141,7 @@
    ],
    "return_type": "Any",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: verified-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03E85540",
     "argc": 2,
@@ -54129,7 +54149,7 @@
     "cells": [
      2
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 84,
     "programs": 23,
     "param_evidence": [
@@ -54147,7 +54167,12 @@
       "margin": 0.3
      }
     ],
-    "namespace_guessed": true
+    "namespace_guessed": true,
+    "vi_natives": {
+     "name": "_GET_EQUIPPED_ITEM_KIT_DATA_FOR_PED",
+     "confidence": "verified-medium",
+     "cells_agree": true
+    }
    }
   },
   "0x21BDB85D84375015": {
@@ -125179,17 +125204,17 @@
    }
   },
   "0xF3C87E2F9F2FF6B1": {
-   "name": "_0xF3C87E2F9F2FF6B1",
+   "name": "_REQUEST_OUTFIT_COLLECTION",
    "params": [],
    "return_type": "int",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: verified-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03E8F4A0",
     "argc": 0,
     "retc": 1,
     "cells": [],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 150,
     "programs": 28,
     "param_evidence": [],
@@ -125208,6 +125233,11 @@
        "example": "RSGS.Americas.Gamemode.AppearanceDirector.PlayerAppearanceManager"
       }
      ]
+    },
+    "vi_natives": {
+     "name": "_REQUEST_OUTFIT_COLLECTION",
+     "confidence": "verified-medium",
+     "cells_agree": true
     }
    }
   },
@@ -160563,7 +160593,7 @@
    }
   },
   "0x23E82748BCEE97B8": {
-   "name": "_0x23E82748BCEE97B8",
+   "name": "_SET_EMERGENCY_VEHICLE_SIREN_STATE",
    "params": [
     {
      "type": "Vehicle",
@@ -160584,7 +160614,7 @@
    ],
    "return_type": "void",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools exe-ghidra-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x04A8F360",
     "argc": 5,
@@ -160595,7 +160625,7 @@
      1,
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 15,
     "programs": 8,
     "param_evidence": [
@@ -160609,7 +160639,12 @@
      "SET_DOOR_ALLOWED_TO_BE_BROKEN_OFF",
      "SET_ENABLE_VEHICLE_SLIPSTREAMING"
     ],
-    "namespace_guessed": true
+    "namespace_guessed": true,
+    "vi_natives": {
+     "name": "_SET_EMERGENCY_VEHICLE_SIREN_STATE",
+     "confidence": "rage.tools exe-ghidra-medium",
+     "cells_agree": true
+    }
    }
   },
   "0x2476D3254738006C": {
@@ -181804,7 +181839,7 @@
    }
   },
   "0x015459341C6A1F83": {
-   "name": "_0x015459341C6A1F83",
+   "name": "_REMOVE_OUTFIT_COLLECTION_ITEM",
    "params": [
     {
      "type": "int",
@@ -181817,7 +181852,7 @@
    ],
    "return_type": "BOOL",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools exe-behaviour-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03E8F0B0",
     "argc": 2,
@@ -181826,7 +181861,7 @@
      1,
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 92,
     "programs": 20,
     "param_evidence": [
@@ -181869,6 +181904,11 @@
        }
       ]
      }
+    },
+    "vi_natives": {
+     "name": "_REMOVE_OUTFIT_COLLECTION_ITEM",
+     "confidence": "rage.tools exe-behaviour-medium",
+     "cells_agree": true
     }
    }
   },
@@ -185540,7 +185580,7 @@
    }
   },
   "0x07F708582FFBA237": {
-   "name": "_0x07F708582FFBA237",
+   "name": "_BAKE_VEHICLE_SETUP_FROM_DATA",
    "params": [
     {
      "type": "int",
@@ -185557,7 +185597,7 @@
    ],
    "return_type": "Hash",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools iter2-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x04A7F120",
     "argc": 3,
@@ -185567,7 +185607,7 @@
      1,
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 11,
     "programs": 6,
     "param_evidence": [
@@ -185596,6 +185636,11 @@
        "example": "RSGS.Components.Impound.ImpoundComponent"
       }
      ]
+    },
+    "vi_natives": {
+     "name": "_BAKE_VEHICLE_SETUP_FROM_DATA",
+     "confidence": "rage.tools iter2-medium",
+     "cells_agree": true
     }
    }
   },
@@ -186815,7 +186860,7 @@
    }
   },
   "0x0AB768C90340657C": {
-   "name": "_0x0AB768C90340657C",
+   "name": "_CHANGE_PLAYER_TO_PED",
    "params": [
     {
      "type": "int",
@@ -186840,7 +186885,7 @@
    ],
    "return_type": "BOOL",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: verified-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x044FCEA0",
     "argc": 6,
@@ -186852,7 +186897,7 @@
      1,
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 9,
     "programs": 5,
     "param_evidence": [
@@ -186866,7 +186911,12 @@
     "layout_bracket": [
      "SET_PLAYER_MODEL",
      "DISABLE_AMBIENT_ROAD_POPULATION"
-    ]
+    ],
+    "vi_natives": {
+     "name": "_CHANGE_PLAYER_TO_PED",
+     "confidence": "verified-medium",
+     "cells_agree": true
+    }
    }
   },
   "0x0AD17D3FEACC4526": {
@@ -193800,7 +193850,7 @@
    }
   },
   "0x17FA81CF6B917402": {
-   "name": "_0x17FA81CF6B917402",
+   "name": "_GET_SCRIPT_AREA_NAME_HASH",
    "params": [
     {
      "type": "int",
@@ -193809,7 +193859,7 @@
    ],
    "return_type": "int",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools exe-behaviour-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03C19990",
     "argc": 1,
@@ -193817,7 +193867,7 @@
     "cells": [
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 740,
     "programs": 224,
     "param_evidence": [
@@ -193847,6 +193897,11 @@
      "name": "GET_VOLUME_KEY_FROM_ID",
      "confidence": "low",
      "signature": "HashString GET_VOLUME_KEY_FROM_ID(VolumeId volumeId)",
+     "cells_agree": true
+    },
+    "vi_natives": {
+     "name": "_GET_SCRIPT_AREA_NAME_HASH",
+     "confidence": "rage.tools exe-behaviour-medium",
      "cells_agree": true
     }
    }
@@ -194162,7 +194217,7 @@
    }
   },
   "0x18C604751D80CE34": {
-   "name": "_0x18C604751D80CE34",
+   "name": "_ABSOLVE_PED_FROM_WITNESSES",
    "params": [
     {
      "type": "Ped",
@@ -194179,7 +194234,7 @@
    ],
    "return_type": "void",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools exe-behaviour-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03C04150",
     "argc": 4,
@@ -194189,7 +194244,7 @@
      1,
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 41,
     "programs": 14,
     "param_evidence": [
@@ -194227,6 +194282,11 @@
        }
       ]
      }
+    },
+    "vi_natives": {
+     "name": "_ABSOLVE_PED_FROM_WITNESSES",
+     "confidence": "rage.tools exe-behaviour-medium",
+     "cells_agree": true
     }
    }
   },
@@ -196646,7 +196706,7 @@
    }
   },
   "0x1D700EA3D8997483": {
-   "name": "_0x1D700EA3D8997483",
+   "name": "_INVENTORY_GET_CHARACTER_INVENTORY_ID",
    "params": [
     {
      "type": "int",
@@ -196655,7 +196715,7 @@
    ],
    "return_type": "int",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools iter2-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03E8A020",
     "argc": 1,
@@ -196663,7 +196723,7 @@
     "cells": [
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 9,
     "programs": 2,
     "param_evidence": [
@@ -196690,6 +196750,11 @@
        "example": "RSGS.Americas.Gamemode.Flow.CommandHandlers.UnlockAwardCommandHandler"
       }
      ]
+    },
+    "vi_natives": {
+     "name": "_INVENTORY_GET_CHARACTER_INVENTORY_ID",
+     "confidence": "rage.tools iter2-medium",
+     "cells_agree": true
     }
    }
   },
@@ -220267,7 +220332,7 @@
    }
   },
   "0x4C1CEDAD1A068D83": {
-   "name": "_0x4C1CEDAD1A068D83",
+   "name": "_INVENTORY_IS_RESERVED_INVENTORY_ID",
    "params": [
     {
      "type": "int",
@@ -220276,7 +220341,7 @@
    ],
    "return_type": "BOOL",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools exe-ghidra-adjudicated); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03E8ABD0",
     "argc": 1,
@@ -220284,7 +220349,7 @@
     "cells": [
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 178,
     "programs": 29,
     "param_evidence": [
@@ -220311,6 +220376,11 @@
        "example": "RSGS.Americas.Gamemode.Flow.CommandHandlers.UnlockAwardCommandHandler"
       }
      ]
+    },
+    "vi_natives": {
+     "name": "_INVENTORY_IS_RESERVED_INVENTORY_ID",
+     "confidence": "rage.tools exe-ghidra-adjudicated",
+     "cells_agree": true
     }
    }
   },
@@ -229016,17 +229086,17 @@
    }
   },
   "0x5D62B2105F6B4819": {
-   "name": "_0x5D62B2105F6B4819",
+   "name": "INVENTORY_IS_PLAYER_INVENTORY_MIRRORING_TRANSACTIONS",
    "params": [],
    "return_type": "BOOL",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools exe-behaviour+list-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03E8AB80",
     "argc": 0,
     "retc": 1,
     "cells": [],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 30,
     "programs": 1,
     "param_evidence": [],
@@ -229034,7 +229104,12 @@
     "layout_bracket": [
      "INVENTORY_GET_INVENTORY_ITEM",
      "IS_BULLET_IN_AREA"
-    ]
+    ],
+    "vi_natives": {
+     "name": "INVENTORY_IS_PLAYER_INVENTORY_MIRRORING_TRANSACTIONS",
+     "confidence": "rage.tools exe-behaviour+list-medium",
+     "cells_agree": true
+    }
    }
   },
   "0x5D6B73FD4A1FFE7F": {
@@ -233418,7 +233493,7 @@
    }
   },
   "0x6641A3E95C5A9BCF": {
-   "name": "_0x6641A3E95C5A9BCF",
+   "name": "_APPLY_VEHICLE_PRESET_BY_HASH",
    "params": [
     {
      "type": "Vehicle",
@@ -233431,7 +233506,7 @@
    ],
    "return_type": "void",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools exe-ghidra-consensus-3); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x04A7E950",
     "argc": 3,
@@ -233440,7 +233515,7 @@
      2,
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 35,
     "programs": 11,
     "param_evidence": [
@@ -233474,6 +233549,11 @@
        }
       ]
      }
+    },
+    "vi_natives": {
+     "name": "_APPLY_VEHICLE_PRESET_BY_HASH",
+     "confidence": "rage.tools exe-ghidra-consensus-3",
+     "cells_agree": true
     }
    }
   },
@@ -250892,7 +250972,7 @@
    }
   },
   "0x8A3BB2FCB3507760": {
-   "name": "_0x8A3BB2FCB3507760",
+   "name": "_SET_ENTITY_COORDS_NO_OFFSET_DEFERRED",
    "params": [
     {
      "type": "Entity",
@@ -250921,7 +251001,7 @@
    ],
    "return_type": "void",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools exe-behaviour-medium); cells in and out agree with our census; handler read: it stores {entity, position, 3 flags, float} in a queue, and the frame task 0x141B74230 makes each stored move through the SET_ENTITY_COORDS_NO_OFFSET core 0x141B74440; called every frame on the player in the game with (0, 1, 1, -1.0): the ped moved, and the worker race of the direct setter was gone",
    "vi": {
     "rva": "0x03CD7220",
     "argc": 8,
@@ -250934,7 +251014,7 @@
      1,
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 1302,
     "programs": 254,
     "param_evidence": [
@@ -250969,6 +251049,11 @@
      "name": "SET_ENTITY_COORDS",
      "confidence": "high",
      "signature": "void SET_ENTITY_COORDS(Entity entity, Vector3 position, bool arg2, bool arg3, bool arg4, float arg5)",
+     "cells_agree": true
+    },
+    "vi_natives": {
+     "name": "_SET_ENTITY_COORDS_NO_OFFSET_DEFERRED",
+     "confidence": "rage.tools exe-behaviour-medium",
      "cells_agree": true
     }
    }
@@ -253000,7 +253085,7 @@
    }
   },
   "0x8D7FC24751107432": {
-   "name": "_0x8D7FC24751107432",
+   "name": "_RELEASE_OUTFIT_COLLECTION",
    "params": [
     {
      "type": "int",
@@ -253009,7 +253094,7 @@
    ],
    "return_type": "void",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: verified-high); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03E8EE50",
     "argc": 1,
@@ -253017,7 +253102,7 @@
     "cells": [
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 273,
     "programs": 23,
     "param_evidence": [
@@ -253044,6 +253129,11 @@
        "example": "RSGS.Americas.Gamemode.AppearanceDirector.PlayerAppearanceManager"
       }
      ]
+    },
+    "vi_natives": {
+     "name": "_RELEASE_OUTFIT_COLLECTION",
+     "confidence": "verified-high",
+     "cells_agree": true
     }
    }
   },
@@ -253584,7 +253674,7 @@
    }
   },
   "0x8F093A0F13461EC2": {
-   "name": "_0x8F093A0F13461EC2",
+   "name": "_GET_BOUNDING_RADIUS_OF_SCRIPT_AREA",
    "params": [
     {
      "type": "int",
@@ -253593,7 +253683,7 @@
    ],
    "return_type": "float",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools exe-behaviour-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03C194B0",
     "argc": 1,
@@ -253601,7 +253691,7 @@
     "cells": [
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 32,
     "programs": 10,
     "param_evidence": [
@@ -253618,7 +253708,12 @@
       "signature_cost": 2.0,
       "margin": 0.25
      }
-    ]
+    ],
+    "vi_natives": {
+     "name": "_GET_BOUNDING_RADIUS_OF_SCRIPT_AREA",
+     "confidence": "rage.tools exe-behaviour-medium",
+     "cells_agree": true
+    }
    }
   },
   "0x8F48D5374B35B565": {
@@ -264866,7 +264961,7 @@
    }
   },
   "0xA69A47FF7FACE4E7": {
-   "name": "_0xA69A47FF7FACE4E7",
+   "name": "_CLEAR_PED_LAW_RECORDS_FOR_FACTION",
    "params": [
     {
      "type": "Ped",
@@ -264887,7 +264982,7 @@
    ],
    "return_type": "void",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools exe-ghidra-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03C06570",
     "argc": 5,
@@ -264898,7 +264993,7 @@
      1,
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 57,
     "programs": 25,
     "param_evidence": [
@@ -264931,6 +265026,11 @@
        }
       ]
      }
+    },
+    "vi_natives": {
+     "name": "_CLEAR_PED_LAW_RECORDS_FOR_FACTION",
+     "confidence": "rage.tools exe-ghidra-medium",
+     "cells_agree": true
     }
    }
   },
@@ -272521,7 +272621,7 @@
    }
   },
   "0xB50C7619AE6B8700": {
-   "name": "_0xB50C7619AE6B8700",
+   "name": "_COPY_PED_OUTFIT_TO_COLLECTION",
    "params": [
     {
      "type": "Ped",
@@ -272534,7 +272634,7 @@
    ],
    "return_type": "BOOL",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: verified-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03E83710",
     "argc": 3,
@@ -272543,7 +272643,7 @@
      2,
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 17,
     "programs": 8,
     "param_evidence": [
@@ -272554,7 +272654,12 @@
     "layout_bracket": [
      "GET_CLOSEST_POINT_ON_LINE",
      "CREATE_ITEMSET"
-    ]
+    ],
+    "vi_natives": {
+     "name": "_COPY_PED_OUTFIT_TO_COLLECTION",
+     "confidence": "verified-medium",
+     "cells_agree": true
+    }
    }
   },
   "0xB51AA43C1C6F19CA": {
@@ -279648,7 +279753,7 @@
    }
   },
   "0xC16C62D9131B10A7": {
-   "name": "_0xC16C62D9131B10A7",
+   "name": "_GET_POSSIBLE_PRESETS_FOR_VEHICLE",
    "params": [
     {
      "type": "Vehicle",
@@ -279661,7 +279766,7 @@
    ],
    "return_type": "void",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools iter2-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x04A85620",
     "argc": 3,
@@ -279670,7 +279775,7 @@
      2,
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 3,
     "programs": 3,
     "param_evidence": [
@@ -279681,7 +279786,12 @@
     "layout_bracket": [
      "GET_PED_WEAPON_GUID_AT_ATTACH_POINT",
      "GET_TRAIN_CARRIAGE"
-    ]
+    ],
+    "vi_natives": {
+     "name": "_GET_POSSIBLE_PRESETS_FOR_VEHICLE",
+     "confidence": "rage.tools iter2-medium",
+     "cells_agree": true
+    }
    }
   },
   "0xC181F49F6446A4A6": {
@@ -285412,7 +285522,7 @@
    }
   },
   "0xCB42F8FF25FC62F2": {
-   "name": "_0xCB42F8FF25FC62F2",
+   "name": "_INVENTORY_GET_MISSION_INVENTORY_ID",
    "params": [
     {
      "type": "int",
@@ -285421,7 +285531,7 @@
    ],
    "return_type": "int",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools exe-ghidra-consensus); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03E8A880",
     "argc": 1,
@@ -285429,7 +285539,7 @@
     "cells": [
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 8,
     "programs": 2,
     "param_evidence": [
@@ -285446,11 +285556,16 @@
       "signature_cost": 1.7,
       "margin": 0.5
      }
-    ]
+    ],
+    "vi_natives": {
+     "name": "_INVENTORY_GET_MISSION_INVENTORY_ID",
+     "confidence": "rage.tools exe-ghidra-consensus",
+     "cells_agree": true
+    }
    }
   },
   "0xCB47A028930DA6E8": {
-   "name": "_0xCB47A028930DA6E8",
+   "name": "_CLEANUP_BAKED_VEHICLE_SETUP",
    "params": [
     {
      "type": "int",
@@ -285459,7 +285574,7 @@
    ],
    "return_type": "void",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools iter2-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x04A7F810",
     "argc": 1,
@@ -285467,7 +285582,7 @@
     "cells": [
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 2,
     "programs": 1,
     "param_evidence": [
@@ -285477,7 +285592,12 @@
     "layout_bracket": [
      "BRING_VEHICLE_TO_HALT",
      "CLEAR_PED_LAST_WEAPON_DAMAGE"
-    ]
+    ],
+    "vi_natives": {
+     "name": "_CLEANUP_BAKED_VEHICLE_SETUP",
+     "confidence": "rage.tools iter2-medium",
+     "cells_agree": true
+    }
    }
   },
   "0xCB597BC119FC3BCE": {
@@ -285825,7 +285945,7 @@
    }
   },
   "0xCB938A84ADA7AA53": {
-   "name": "_0xCB938A84ADA7AA53",
+   "name": "_ADD_INVENTORY_ITEM_TO_PED",
    "params": [
     {
      "type": "Ped",
@@ -285846,7 +285966,7 @@
    ],
    "return_type": "Any",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools exe-behaviour-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03E829C0",
     "argc": 5,
@@ -285857,7 +285977,7 @@
      1,
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 28,
     "programs": 8,
     "param_evidence": [
@@ -285880,6 +286000,11 @@
        "example": "RSGS.Americas.Gamemode.AppearanceDirector.PlayerAppearanceManager"
       }
      ]
+    },
+    "vi_natives": {
+     "name": "_ADD_INVENTORY_ITEM_TO_PED",
+     "confidence": "rage.tools exe-behaviour-medium",
+     "cells_agree": true
     }
    }
   },
@@ -289604,7 +289729,7 @@
    }
   },
   "0xD164F9540BA81328": {
-   "name": "_0xD164F9540BA81328",
+   "name": "_INVENTORY_GRANT_AWARD",
    "params": [
     {
      "type": "int",
@@ -289617,7 +289742,7 @@
    ],
    "return_type": "int",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: verified-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03E89B20",
     "argc": 2,
@@ -289626,7 +289751,7 @@
      1,
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 1,
     "programs": 1,
     "param_evidence": [
@@ -289637,7 +289762,12 @@
     "layout_bracket": [
      "HAS_BULLET_IMPACTED_IN_AREA",
      "INVENTORY_GET_CHILDREN_IN_SLOT_COUNT"
-    ]
+    ],
+    "vi_natives": {
+     "name": "_INVENTORY_GRANT_AWARD",
+     "confidence": "verified-medium",
+     "cells_agree": true
+    }
    }
   },
   "0xD166358DFD9E1589": {
@@ -290175,7 +290305,7 @@
    }
   },
   "0xD27A19DCD53DA5DB": {
-   "name": "_0xD27A19DCD53DA5DB",
+   "name": "_GET_ACTIVE_MAP_STATE",
    "params": [
     {
      "type": "int",
@@ -290184,7 +290314,7 @@
    ],
    "return_type": "Hash",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools exe-behaviour-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03C190F0",
     "argc": 1,
@@ -290192,7 +290322,7 @@
     "cells": [
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 101,
     "programs": 23,
     "param_evidence": [
@@ -290251,6 +290381,11 @@
        }
       ]
      }
+    },
+    "vi_natives": {
+     "name": "_GET_ACTIVE_MAP_STATE",
+     "confidence": "rage.tools exe-behaviour-medium",
+     "cells_agree": true
     }
    }
   },
@@ -291719,7 +291854,7 @@
    }
   },
   "0xD502D51366AA74F3": {
-   "name": "_0xD502D51366AA74F3",
+   "name": "_FIND_SCRIPT_AREA_AT_COORDS",
    "params": [
     {
      "type": "Vector3",
@@ -291728,7 +291863,7 @@
    ],
    "return_type": "Hash",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools iter1-high); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03E84240",
     "argc": 2,
@@ -291736,7 +291871,7 @@
     "cells": [
      2
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 3,
     "programs": 1,
     "param_evidence": [
@@ -291753,7 +291888,12 @@
       "signature_cost": 1.35,
       "margin": 0.25
      }
-    ]
+    ],
+    "vi_natives": {
+     "name": "_FIND_SCRIPT_AREA_AT_COORDS",
+     "confidence": "rage.tools iter1-high",
+     "cells_agree": true
+    }
    }
   },
   "0xD505EC79F6B13A40": {
@@ -293972,7 +294112,7 @@
    }
   },
   "0xD83ECC83805F6A82": {
-   "name": "_0xD83ECC83805F6A82",
+   "name": "_APPLY_PRESET_TO_SCRIPT_AREA",
    "params": [
     {
      "type": "int",
@@ -293985,7 +294125,7 @@
    ],
    "return_type": "BOOL",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools exe-ghidra-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03C18850",
     "argc": 2,
@@ -293994,7 +294134,7 @@
      1,
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 341,
     "programs": 144,
     "param_evidence": [
@@ -294054,6 +294194,11 @@
        }
       ]
      }
+    },
+    "vi_natives": {
+     "name": "_APPLY_PRESET_TO_SCRIPT_AREA",
+     "confidence": "rage.tools exe-ghidra-medium",
+     "cells_agree": true
     }
    }
   },
@@ -300820,7 +300965,7 @@
    }
   },
   "0xE52EA7D1124F58AF": {
-   "name": "_0xE52EA7D1124F58AF",
+   "name": "_REMOVE_MAP_STATE_REQUEST",
    "params": [
     {
      "type": "int",
@@ -300837,7 +300982,7 @@
    ],
    "return_type": "void",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools exe-behaviour-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03C1A3F0",
     "argc": 3,
@@ -300847,7 +300992,7 @@
      1,
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 508,
     "programs": 116,
     "param_evidence": [
@@ -300908,6 +301053,11 @@
        }
       ]
      }
+    },
+    "vi_natives": {
+     "name": "_REMOVE_MAP_STATE_REQUEST",
+     "confidence": "rage.tools exe-behaviour-medium",
+     "cells_agree": true
     }
    }
   },
@@ -304453,7 +304603,7 @@
    }
   },
   "0xEB259A73699446F5": {
-   "name": "_0xEB259A73699446F5",
+   "name": "_ADD_MAP_STATE_REQUEST",
    "params": [
     {
      "type": "int",
@@ -304490,7 +304640,7 @@
    ],
    "return_type": "void",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools exe-behaviour-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03C18770",
     "argc": 8,
@@ -304505,7 +304655,7 @@
      1,
      1
     ],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 792,
     "programs": 160,
     "param_evidence": [
@@ -304537,6 +304687,11 @@
        "example": "RSGS.Story000.AntiqueSearch.AntSrch"
       }
      ]
+    },
+    "vi_natives": {
+     "name": "_ADD_MAP_STATE_REQUEST",
+     "confidence": "rage.tools exe-behaviour-medium",
+     "cells_agree": true
     }
    }
   },
@@ -313527,17 +313682,17 @@
    }
   },
   "0xFDF92E7C584EED5A": {
-   "name": "_0xFDF92E7C584EED5A",
+   "name": "_HAS_PLAYER_GOT_MISSION_INVENTORY",
    "params": [],
    "return_type": "BOOL",
    "build": "1.0.2.1",
-   "comment": "",
+   "comment": "name from the vi-natives catalog (ragetools/vi-natives, third-party analysis, its confidence: rage.tools iter2-medium); cells in and out agree with our census; not read by us",
    "vi": {
     "rva": "0x03E89110",
     "argc": 0,
     "retc": 1,
     "cells": [],
-    "confidence": "unnamed",
+    "confidence": "vi-natives",
     "call_sites": 58,
     "programs": 18,
     "param_evidence": [],
@@ -313545,7 +313700,12 @@
     "layout_bracket": [
      "HAS_BULLET_IMPACTED_IN_AREA",
      "INVENTORY_GET_CHILDREN_IN_SLOT_COUNT"
-    ]
+    ],
+    "vi_natives": {
+     "name": "_HAS_PLAYER_GOT_MISSION_INVENTORY",
+     "confidence": "rage.tools iter2-medium",
+     "cells_agree": true
+    }
    }
   },
   "0xFE05D47DDFE3E5D4": {
