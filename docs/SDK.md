@@ -118,6 +118,8 @@ shvi::hud_subtitle_clear();
 
 - Text is UTF-8, at most 511 bytes. It uses the game's markup: `~n~` is a new line, `~INPUT_<NAME>~` is
   a button icon.
+  Colours, icons and modifiers such as `|UrgentPulse` are in
+  [reference/TEXT_MARKUP.md](reference/TEXT_MARKUP.md).
 - A duration of `-1` keeps the text shown until you clear it.
 - The subtitle line is the game's objective text. There is one line, and a mission can replace it.
 - Call these from a script callback. They return `SHVI_E_UNSUPPORTED` on hosts and builds without support.

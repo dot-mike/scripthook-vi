@@ -471,6 +471,7 @@ See [Purpose and rules](#purpose-and-rules) for the full list. In short:
 | [platforms/ps5/README.md](platforms/ps5/README.md) | The PS5 platform: runtime, loader payload, status; design notes in [docs/ps5/](docs/ps5/) |
 | [docs/NATIVEDB.md](docs/NATIVEDB.md) | The NativeDB: files, hashes, naming method and confidence levels |
 | [docs/TRAINER.md](docs/TRAINER.md) | The sample trainer: features, gating, what was confirmed in game |
+| [docs/reference/TEXT_MARKUP.md](docs/reference/TEXT_MARKUP.md) | Game text markup for HUD text: styles, button icons and their modifiers, icons; token lists in [TEXT_MARKUP_TOKENS.md](docs/reference/TEXT_MARKUP_TOKENS.md) |
 | [hosts/victory/](hosts/victory/) | The host patch for VIctory-based layers |
 
 ## Layout
